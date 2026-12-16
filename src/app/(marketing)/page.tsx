@@ -13,13 +13,31 @@ import { ScrollReveal } from "@/components/sections/scroll-reveal";
 import { JsonLd, buildFaqPageJsonLd } from "@/lib/seo/json-ld";
 import { HOMEPAGE_FAQS } from "@/data/homepage-faq";
 import { BASE_URL } from "@/lib/constants";
+import { HomeRoofRepair } from "@/components/sections/home-roof-repair";
+import { SITE_LINKS, abs } from "@/data/home-roof-repair";
 
 const homeDescription =
-  "Roofer in Jersey City, NJ for roof repair, roof replacement, inspections, emergency leaks, and commercial roofing across Hudson County.";
+  "Roofer in Jersey City, NJ for roof repair, roof replacement, roof inspections, roof maintenance, emergency roof leaks, and commercial roofing from local roofing contractors across Hudson County.";
 
 export const metadata: Metadata = {
-  title: "Roofer in Jersey City, NJ",
+  title: "Roofer in Jersey City, NJ: Roof Repair Roofers and Roofing Contractors",
   description: homeDescription,
+  keywords: [
+    "roof repair jersey city nj",
+    "roofer in jersey city nj",
+    "roofers jersey city",
+    "roofing contractors jersey city nj",
+    "roof repairs jersey city",
+    "roof leak repair jersey city",
+    "flat roof repair jersey city",
+    "emergency roof repair jersey city nj",
+    "roof inspection jersey city nj",
+    "roof maintenance jersey city nj",
+    "roof replacement jersey city nj",
+    "commercial roof repair jersey city nj",
+    "roof repair cost",
+    "roof repair near me",
+  ],
   alternates: {
     canonical: BASE_URL,
   },
@@ -63,6 +81,43 @@ export default function HomePage() {
           systems, the replacement cost guide, both commercial
           services, and the two hubs. */}
       <HomeServicesStructure />
+
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Place",
+              "@id": `${BASE_URL}/#jersey-city`,
+              name: "Jersey City, NJ",
+              sameAs: "https://en.wikipedia.org/wiki/Jersey_City,_New_Jersey",
+              address: {
+                "@type": "PostalAddress",
+                addressLocality: "Jersey City",
+                addressRegion: "NJ",
+                postalCode: "07304",
+                addressCountry: "US",
+              },
+            },
+            {
+              "@type": "CollectionPage",
+              "@id": `${BASE_URL}/#roof-repair-pages`,
+              name: "Roof repair Jersey City NJ pages",
+              url: BASE_URL,
+              mainEntity: {
+                "@type": "ItemList",
+                itemListElement: SITE_LINKS.map(([name, path], index) => ({
+                  "@type": "ListItem",
+                  position: index + 1,
+                  name,
+                  url: abs(path),
+                })),
+              },
+            },
+          ],
+        }}
+      />
+      <HomeRoofRepair />
 
       {/* 6. Why Choose Us */}
       <WhyChooseUs />
